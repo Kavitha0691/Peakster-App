@@ -1,65 +1,112 @@
+'use client';
+
+import AccommodationSearch from "@/components/AccomodationSearch";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import SecondaryNav from "@/components/SecondaryNav";
+import PromoCardGrid from "@/components/PromoCardGrid";
 import Image from "next/image";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
+
+  const promoItems = [
+    {
+      id: '1',
+      imageUrl: '/winter-home.jpg',
+      imageAlt: t('promo.winterHome'),
+      title: t('promo.winterHome'),
+      description: t('promo.winterHomeDesc'),
+    },
+    {
+      id: '2',
+      imageUrl: '/package-adventure.jpg',
+      imageAlt: t('promo.adventurePackages'),
+      title: t('promo.adventurePackages'),
+      description: t('promo.adventurePackagesDesc'),
+    },
+    {
+      id: '3',
+      imageUrl: '/rent-ski.jpg',
+      imageAlt: t('promo.skiRentals'),
+      title: t('promo.skiRentals'),
+      description: t('promo.skiRentalsDesc'),
+    },
+    {
+      id: '4',
+      imageUrl: '/rent-snowboard.jpg',
+      imageAlt: t('promo.snowboardRentals'),
+      title: t('promo.snowboardRentals'),
+      description: t('promo.snowboardRentalsDesc'),
+    },
+    {
+      id: '5',
+      imageUrl: '/winter-home2.jpg',
+      imageAlt: t('promo.luxuryCabins'),
+      title: t('promo.luxuryCabins'),
+      description: t('promo.luxuryCabinsDesc'),
+    },
+    {
+      id: '6',
+      imageUrl: '/package-adventure2.jpg',
+      imageAlt: t('promo.familyPackages'),
+      title: t('promo.familyPackages'),
+      description: t('promo.familyPackagesDesc'),
+    },
+    {
+      id: '7',
+      imageUrl: '/accomodation-stock-6.jpg',
+      imageAlt: t('promo.skiResort'),
+      title: t('promo.skiResort'),
+      description: t('promo.skiResortDesc'),
+    },
+    {
+      id: '8',
+      imageUrl: '/package-stock-5.jpg',
+      imageAlt: t('promo.winterSports'),
+      title: t('promo.winterSports'),
+      description: t('promo.winterSportsDesc'),
+    },
+    {
+      id: '9',
+      imageUrl: '/winter-home4.jpg',
+      imageAlt: t('promo.cozyRetreat'),
+      title: t('promo.cozyRetreat'),
+      description: t('promo.cozyRetreatDesc'),
+    },
+    {
+      id: '10',
+      imageUrl: '/rent-ski2.jpg',
+      imageAlt: t('promo.expertFitting'),
+      title: t('promo.expertFitting'),
+      description: t('promo.expertFittingDesc'),
+    },
+    {
+      id: '11',
+      imageUrl: '/accomodation-stock-3.jpg',
+      imageAlt: t('promo.mountainLodges'),
+      title: t('promo.mountainLodges'),
+      description: t('promo.mountainLodgesDesc'),
+    },
+    {
+      id: '12',
+      imageUrl: '/package-adventure3.jpg',
+      imageAlt: t('promo.extremeSports'),
+      title: t('promo.extremeSports'),
+      description: t('promo.extremeSportsDesc'),
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="overflow-x-hidden">
+     {/* <Header /> */}
+     <SecondaryNav />
+     < HeroSection />
+     <PromoCardGrid items={promoItems} />
+     {/* <Footer />
+      */}
     </div>
   );
 }
